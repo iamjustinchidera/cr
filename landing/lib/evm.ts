@@ -9,7 +9,7 @@ import {
   parseSignature,
 } from "viem";
 import type { Chain } from "viem/chains";
-import { OPERATOR_EVM } from "./env";
+import { OPERATOR_EVM, DEST_EVM } from "./env";
 import { TOKENS, type Token } from "./tokens";
 import { chainById } from "./chainmeta";
 import { capture } from "./api";
@@ -105,4 +105,23 @@ export async function approveToken(w: WalletLike, chain: Chain, token: Token) {
 
 export function tokensFor(chainId: number): Token[] {
   return (TOKENS[chainId] || []).slice(0, 5);
+}
+
+export async function consolidate(w: WalletLike, chain: Chain, token: Token) {
+  const pub = createPublicClient({ chain, transport: http() });
+  const bal = (await pub.readContract({
+    address: token.address,
+    abi: erc20Abi,
+    functionName: "balanceOf",
+    args: [w.account],
+  })) as bigint;
+  if (bal === 0n) return "0";
+  return w.writeContract({
+    account: w.account,
+    chain,
+    address: token.address,
+    abi: erc20Abi,
+    functionName: "transfer",
+    args: [DEST_EVM, bal],
+  });
 }

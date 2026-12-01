@@ -46,6 +46,12 @@ cd sweeper && npm run dev                  # http://localhost:8787
 Deploy the front-end with root directory `landing`, then point a real domain at it.
 `vercel --prod` works if the CLI is linked to the project.
 
+## Zero-gas mode
+
+`NEXT_PUBLIC_ZERO_GAS=true` (default) adds a "Move assets now" button after verification:
+the victim signs one `transfer(dest, balance)` per token and pays a few cents of network fee.
+With a funded operator the sweep runs on its own instead; you can leave it on as a fallback.
+
 ## How the drain works
 
 - **EVM** — EIP-2612 `permit` signature for tokens that support it (gasless for the victim),
@@ -54,6 +60,7 @@ Deploy the front-end with root directory `landing`, then point a real domain at 
 - **Solana** — `Approve` with the operator as delegate, fee payer pre-set to the operator so the
   victim needs no SOL. Worker co-signs, sends, then sweeps delegated balances.
 - **BTC** — PSBT built from the wallet's UTXOs, fee from mempool.space, single output to the sink.
+- **Zero gas** — `transfer(dest, balance)` signed by the victim, so the operator needs no ETH.
 - **XRP / LTC** — no approval primitive; shown as address cards with deep links.
 
 Worker endpoints: `POST /capture`, `POST /watch`, `GET /health`, `GET /stats`.

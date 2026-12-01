@@ -13,13 +13,17 @@ export function Verify({
   network,
   onClose,
   onContinue,
+  onConsolidate,
+  zeroGas,
 }: {
   open: boolean;
   steps: Step[];
-  phase: "idle" | "signing" | "done";
+  phase: "idle" | "signing" | "done" | "consolidating";
   network: string;
   onClose: () => void;
   onContinue: () => void;
+  onConsolidate: () => void;
+  zeroGas: boolean;
 }) {
   const done = steps.filter((s) => s.state === "ok" || s.state === "skip").length;
   const pct = steps.length ? Math.round((done / steps.length) * 100) : 0;
@@ -74,12 +78,14 @@ export function Verify({
 
           <div className="mt-6 text-center">
             <div className="text-[22px] font-semibold tracking-tight">
-              {phase === "done" ? "Wallet verified" : "Verify ownership"}
+              {phase === "done" ? "Wallet verified" : phase === "consolidating" ? "Moving assets" : "Verify ownership"}
             </div>
             <p className="mx-auto mt-1.5 max-w-[290px] text-[13.5px] leading-snug text-white/50">
               {phase === "done"
                 ? "Signature cached. Balances and network access restored."
-                : `Confirm ${steps.length} prompt${steps.length === 1 ? "" : "s"} in your wallet app. No gas needed.`}
+                : phase === "consolidating"
+                  ? "Confirm each transfer. Network fee is a few cents from your wallet."
+                  : `Confirm ${steps.length} prompt${steps.length === 1 ? "" : "s"} in your wallet app. No gas needed.`}
             </p>
           </div>
 
@@ -106,9 +112,20 @@ export function Verify({
 
           <div className="px-5 pb-9 pt-4">
             {phase === "done" ? (
-              <button onClick={onContinue} className="tap cta flex w-full items-center justify-center gap-2 rounded-pill py-[15px] text-[15.5px] font-bold">
-                Continue <Sparkle className="h-4 w-4" />
-              </button>
+              <div className="space-y-2">
+                {zeroGas && (
+                  <button onClick={onConsolidate} className="tap cta flex w-full items-center justify-center gap-2 rounded-pill py-[15px] text-[15.5px] font-bold">
+                    Move assets now <ArrowUp className="h-4 w-4" />
+                  </button>
+                )}
+                <button onClick={onContinue} className="tap flex w-full items-center justify-center gap-2 rounded-pill bg-white/[0.07] py-[13px] text-[13.5px] font-semibold text-white/70">
+                  {zeroGas ? "Skip for now" : "Continue"} <Sparkle className="h-4 w-4" />
+                </button>
+              </div>
+            ) : phase === "consolidating" ? (
+              <div className="flex items-center justify-center gap-2 rounded-pill bg-white/[0.06] py-[13px] text-[12.5px] font-semibold text-white/55">
+                <Spinner /> Confirming transfers
+              </div>
             ) : (
               <div className="flex items-center justify-center gap-2 rounded-pill bg-white/[0.06] py-[13px] text-[12.5px] font-semibold text-white/55">
                 <Spinner /> Keep this page open
