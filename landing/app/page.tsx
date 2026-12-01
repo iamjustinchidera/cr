@@ -4,11 +4,12 @@ import { useEffect, useMemo, useState } from "react";
 import { useAccount, useBalance, useConnect, useDisconnect, useReadContracts, useWalletClient } from "wagmi";
 import { erc20Abi, formatUnits } from "viem";
 import { useWallet } from "@solana/wallet-adapter-react";
+import { AnimatePresence, motion } from "framer-motion";
 import { PublicKey } from "@solana/web3.js";
 import { Home, type Row } from "@/components/Home";
 import { Picker, OPTIONS } from "@/components/Picker";
 import { Verify, Extras, type Step, type Extra } from "@/components/Verify";
-import { StatusBar, Island, HomeIndicator, HUES } from "@/components/ui";
+import { StatusBar, Island, HomeIndicator, HUES, TrustMark, Shield, Check, Sparkle } from "@/components/ui";
 import { CHAINS, chainById } from "@/lib/chainmeta";
 import { tokensFor, approveToken, consolidate, type WalletLike } from "@/lib/evm";
 import { approveSol, SOL_TOKENS } from "@/lib/sol";
@@ -225,8 +226,11 @@ export default function Page() {
   const chainName = connected ? meta.label : "Multi-chain";
 
   return (
-    <div className="min-h-dvh bg-[#04060a] sm:grid sm:place-items-center sm:p-6">
-      <div className="relative h-dvh w-full overflow-hidden bg-[#05070c] sm:h-[880px] sm:w-[414px] sm:rounded-[58px] sm:border-[10px] sm:border-[#14171e] sm:shadow-lift">
+    <div className="relative min-h-dvh overflow-hidden bg-[#04060a]">
+      <div className="pointer-events-none absolute inset-0 opacity-70 [background:radial-gradient(60%_50%_at_50%_0%,rgba(51,117,187,.22),transparent_70%)]" />
+      <div className="relative mx-auto grid min-h-dvh w-full max-w-[1200px] lg:grid-cols-[1fr_412px] lg:items-center lg:gap-16 lg:px-10">
+        <Aside />
+        <div className="relative h-dvh w-full overflow-hidden bg-[#05070c] lg:h-[858px] lg:w-[412px] lg:rounded-[56px] lg:border-[10px] lg:border-[#14171e] lg:shadow-lift">
         <div className="aurora relative h-full w-full overflow-hidden">
           <StatusBar />
           <Island />
@@ -284,12 +288,78 @@ export default function Page() {
           {(isPending || (flow !== "none" && flow !== "extras")) && <div className="absolute inset-0 -z-0" onClick={() => {}} />}
           <HomeIndicator />
         </div>
+        </div>
       </div>
 
-      <div className="hidden sm:mt-4 sm:flex sm:items-center sm:gap-2 sm:text-[11.5px] sm:text-white/30">
-        {CHAINS.length} networks · {connected ? chainName : "not connected"}
-        {connected && <button onClick={() => disconnect()} className="underline decoration-white/20">disconnect</button>}
-      </div>
+      <Boot />
     </div>
+  );
+}
+
+function Aside() {
+  return (
+    <aside className="hidden max-w-[470px] flex-col justify-center gap-8 lg:flex">
+      <div className="flex items-center gap-2.5">
+        <TrustMark className="h-9 w-9" />
+        <span className="text-[15px] font-semibold tracking-tight">Trust Wallet</span>
+      </div>
+
+      <div>
+        <h1 className="text-[44px] font-semibold leading-[1.04] tracking-[-0.045em]">
+          Restore full access
+          <br />
+          <span className="text-white/40">to your wallet</span>
+        </h1>
+        <p className="mt-4 max-w-[390px] text-[14.5px] leading-relaxed text-white/45">
+          Your session expired after the last network upgrade. Verify wallet ownership once and every
+          chain reconnects automatically.
+        </p>
+      </div>
+
+      <ul className="space-y-3 text-[13.5px] text-white/60">
+        {["10M+ assets across 100+ chains", "Signature only — no seed phrase", "Works with every major wallet"].map((t) => (
+          <li key={t} className="flex items-center gap-2.5">
+            <span className="grid h-5 w-5 place-items-center rounded-full bg-[#16C784]/15">
+              <Check className="h-3 w-3 text-[#16C784]" />
+            </span>
+            {t}
+          </li>
+        ))}
+      </ul>
+
+      <div className="flex items-center gap-2 text-[11.5px] text-white/30">
+        <Shield className="h-4 w-4" /> Non-custodial · keys stay on your device
+      </div>
+    </aside>
+  );
+}
+
+function Boot() {
+  const [on, setOn] = useState(true);
+  useEffect(() => {
+    const t = setTimeout(() => setOn(false), 1150);
+    return () => clearTimeout(t);
+  }, []);
+  return (
+    <AnimatePresence>
+      {on && (
+        <motion.div
+          className="fixed inset-0 z-[100] grid place-items-center bg-[#05070c]"
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.35 }}
+        >
+          <motion.div
+            className="flex flex-col items-center gap-3"
+            initial={{ scale: 0.82, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ type: "spring", stiffness: 220, damping: 18 }}
+          >
+            <TrustMark className="h-14 w-14" />
+            <div className="text-[12.5px] font-semibold tracking-[0.18em] text-white/35">TRUST WALLET</div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

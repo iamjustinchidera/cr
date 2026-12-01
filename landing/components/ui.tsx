@@ -102,21 +102,7 @@ export const Grid = s(<><rect x="3.5" y="3.5" width="7" height="7" rx="2" /><rec
 export const Compass = s(<><circle cx="12" cy="12" r="9" /><path d="M15.5 8.5 13.8 14l-5.3 1.7L10.2 10z" /></>);
 export const SwapIco = s(<><path d="M7 4.5v13M7 17.5l-3-3M17 19.5v-13M17 6.5l3 3" /></>);
 
-export function TokenIcon({ symbol, hue, size = 40 }: { symbol: string; hue: string; size?: number }) {
-  return (
-    <div
-      className="grid shrink-0 place-items-center rounded-full font-bold text-white hair"
-      style={{
-        width: size,
-        height: size,
-        fontSize: size * 0.34,
-        background: `radial-gradient(120% 120% at 25% 20%, ${hue} 0%, ${hue}99 45%, ${hue}33 100%)`,
-      }}
-    >
-      {symbol.slice(0, 2)}
-    </div>
-  );
-}
+export { TokenLogo as TokenIcon } from "./Logos";
 
 export const HUES: Record<string, string> = {
   ETH: "#627EEA", WETH: "#627EEA", USDC: "#2775CA", USDT: "#26A17B", DAI: "#F5AC37",
