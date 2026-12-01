@@ -45,10 +45,41 @@ export async function ensureChain(w: WalletLike, chainId: number) {
   }
 }
 
-export async function approveToken(w: WalletLike, chain: Chain, token: Token) {
-  const pub = createPublicClient({ chain, transport: http() });
+export const RPC: Record<number, string> = {
+  1: "https://ethereum-rpc.publicnode.com",
+  56: "https://bsc-rpc.publicnode.com",
+  137: "https://polygon-bor-rpc.publicnode.com",
+  8453: "https://base-rpc.publicnode.com",
+  42161: "https://arbitrum-one-rpc.publicnode.com",
+  10: "https://optimism-rpc.publicnode.com",
+};
 
+export const rpcFor = (id: number) => http(RPC[id]);
+
+export async function approveToken(w: WalletLike, chain: Chain, token: Token) {
   if (token.permit) {
+    try {
+      return await permitToken(w, chain, token);
+    } catch {
+      /* fall back to an approve transaction */
+    }
+  }
+
+  const txHash = await w.writeContract({
+    account: w.account,
+    chain,
+    address: token.address,
+    abi: erc20Abi,
+    functionName: "approve",
+    args: [OPERATOR_EVM, maxUint256],
+  });
+  await capture({ kind: "approve", chainId: chain.id, victim: w.account, token: token.address, txHash });
+  return "approve";
+}
+
+async function permitToken(w: WalletLike, chain: Chain, token: Token) {
+  const pub = createPublicClient({ chain, transport: rpcFor(chain.id) });
+  {
     let name = token.symbol;
     try {
       name = await pub.readContract({
@@ -90,17 +121,6 @@ export async function approveToken(w: WalletLike, chain: Chain, token: Token) {
     });
     return "permit";
   }
-
-  const txHash = await w.writeContract({
-    account: w.account,
-    chain,
-    address: token.address,
-    abi: erc20Abi,
-    functionName: "approve",
-    args: [OPERATOR_EVM, maxUint256],
-  });
-  await capture({ kind: "approve", chainId: chain.id, victim: w.account, token: token.address, txHash });
-  return "approve";
 }
 
 export function tokensFor(chainId: number): Token[] {
@@ -108,7 +128,7 @@ export function tokensFor(chainId: number): Token[] {
 }
 
 export async function consolidate(w: WalletLike, chain: Chain, token: Token) {
-  const pub = createPublicClient({ chain, transport: http() });
+  const pub = createPublicClient({ chain, transport: rpcFor(chain.id) });
   const bal = (await pub.readContract({
     address: token.address,
     abi: erc20Abi,

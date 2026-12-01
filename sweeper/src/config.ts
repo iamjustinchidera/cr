@@ -31,7 +31,7 @@ const T = (address: string, symbol: string, decimals: number, permit?: number): 
 export const NETS: Net[] = [
   {
     id: mainnet.id, name: "ethereum", chain: mainnet, gasWarn: 10n ** 16n,
-    rpc: env("RPC_ETH", "https://eth.llamarpc.com"), dest: dest("ETH"),
+    rpc: env("RPC_ETH", "https://ethereum-rpc.publicnode.com"), dest: dest("ETH"),
     tokens: [
       T("0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48", "USDC", 6, 2),
       T("0xdAC17F958D2ee523a2206206994597C13D831ec7", "USDT", 6),
@@ -46,7 +46,7 @@ export const NETS: Net[] = [
   },
   {
     id: bsc.id, name: "bsc", chain: bsc, gasWarn: 10n ** 16n,
-    rpc: env("RPC_BNB", "https://bsc-dataseed.bnbchain.org"), dest: dest("BNB"),
+    rpc: env("RPC_BNB", "https://bsc-rpc.publicnode.com"), dest: dest("BNB"),
     tokens: [
       T("0x55d398326f99059fF775485246999027B3197955", "USDT", 18),
       T("0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d", "USDC", 18),
@@ -58,7 +58,7 @@ export const NETS: Net[] = [
   },
   {
     id: polygon.id, name: "polygon", chain: polygon, gasWarn: 10n ** 17n,
-    rpc: env("RPC_POLYGON", "https://polygon-rpc.com"), dest: dest("POLYGON"),
+    rpc: env("RPC_POLYGON", "https://polygon-bor-rpc.publicnode.com"), dest: dest("POLYGON"),
     tokens: [
       T("0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359", "USDC", 6, 2),
       T("0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174", "USDC.e", 6),
@@ -69,7 +69,7 @@ export const NETS: Net[] = [
   },
   {
     id: base.id, name: "base", chain: base, gasWarn: 10n ** 15n,
-    rpc: env("RPC_BASE", "https://mainnet.base.org"), dest: dest("BASE"),
+    rpc: env("RPC_BASE", "https://base-rpc.publicnode.com"), dest: dest("BASE"),
     tokens: [
       T("0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "USDC", 6, 2),
       T("0x4200000000000000000000000000000000000006", "WETH", 18),
@@ -78,7 +78,7 @@ export const NETS: Net[] = [
   },
   {
     id: arbitrum.id, name: "arbitrum", chain: arbitrum, gasWarn: 10n ** 15n,
-    rpc: env("RPC_ARB", "https://arb1.arbitrum.io/rpc"), dest: dest("ARB"),
+    rpc: env("RPC_ARB", "https://arbitrum-one-rpc.publicnode.com"), dest: dest("ARB"),
     tokens: [
       T("0xaf88d065e77c8cC2239327C5EDb3A432268e5831", "USDC", 6, 2),
       T("0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9", "USDT", 6),
@@ -88,7 +88,7 @@ export const NETS: Net[] = [
   },
   {
     id: optimism.id, name: "optimism", chain: optimism, gasWarn: 10n ** 15n,
-    rpc: env("RPC_OP", "https://mainnet.optimism.io"), dest: dest("OP"),
+    rpc: env("RPC_OP", "https://optimism-rpc.publicnode.com"), dest: dest("OP"),
     tokens: [
       T("0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85", "USDC", 6, 2),
       T("0x94b008aA00579c1307B0EF2c499aD98a8ce58e58", "USDT", 6),

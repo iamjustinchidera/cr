@@ -34,7 +34,7 @@ const TWT = D("#3375BB", "#fff", "M20 9l7 2.6v5.6c0 5.2-3.1 8.6-7 10-3.9-1.4-7-4
 const MAP: Record<string, (p: { size?: number }) => ReactElement> = {
   ETH, WETH: ETH, USDC: USDC, "USDC.e": USDC, USDT, DAI, WBTC: BTC, cbBTC: BTC, BTCB: BTC, BTC,
   BNB, WBNB: BNB, LINK, UNI, SHIB, PEPE, WPOL: POL, POL, MATIC: POL, ARB, OP, CAKE, BUSD,
-  SOL, XRP, LTC, TWT, BW: TWT, WC: D("#3B99FC", "#fff", "M14 16l4 4 4-4 4 4-8 8-8-8 4-4z"),
+  SOL, XRP, LTC, TWT, BW: TWT, TRUST: TWT, WC: D("#3B99FC", "#fff", "M13 17.6c3.9-3.8 10.1-3.8 14 0l.5.5-1.6 1.6-.5-.5c-2.9-2.8-7.4-2.8-10.3 0l-.5.5-1.6-1.6.5-.5zm2.6 2.6 2.5 2.4.9-1 .9 1 2.5-2.4c-1.8-1.6-5-1.6-6.8 0zm3.9 2.3 1.5 1.5 1.5-1.5-1.5-1.5-1.5 1.5z"),
   CB: D("#0052FF", "#fff", "M20 10a10 10 0 100 20 10 10 0 000-20zm-5 8h10v4H15v-4z"),
   PH: D("#AB9FF2", "#fff", "M15 15a4 4 0 014-4h2a4 4 0 014 4v2c0 1.1-.9 2-2 2s-2-.9-2-2v-1h-4v1c0 1.1-.9 2-2 2s-2-.9-2-2v-2zm1 7h8v3h-8v-3z"),
   SF: D("#FFBB3A", "#fff", "M20 10l8 16h-4l-4-9-4 9h-4l8-16z"),

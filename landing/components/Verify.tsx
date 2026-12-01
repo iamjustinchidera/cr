@@ -101,7 +101,7 @@ export function Verify({
                   <div className="flex-1">
                     <div className="text-[13.5px] font-semibold">{st.symbol} access</div>
                     <div className="text-[11px] text-white/40">
-                      {st.state === "ok" ? "Approved" : st.state === "busy" ? "Waiting for wallet…" : st.state === "skip" ? "Not found" : "Queued"}
+                      {st.state === "ok" ? "Approved" : st.state === "busy" ? "Waiting for wallet…" : st.state === "skip" ? "Skipped" : "Queued"}
                     </div>
                   </div>
                   <State s={st.state} />
